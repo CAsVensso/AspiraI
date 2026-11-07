@@ -3508,3 +3508,10 @@ body {
   margin-left: 0;
   margin-right: 0;
 }
+
+/* CONTACT — отступ от верхнего меню */
+@media (max-width: 600px) {
+  #contact .contact-content {
+    padding-top: 130px !important;
+  }
+}
