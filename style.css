@@ -3512,6 +3512,6 @@ body {
 /* CONTACT — отступ от верхнего меню */
 @media (max-width: 600px) {
   #contact .contact-content {
-    padding-top: 130px !important;
+    padding-top: 200px !important;
   }
 }
