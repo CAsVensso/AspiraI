@@ -335,6 +335,7 @@ h1 {
     transition:
         border-color 0.3s ease,
         transform 0.4s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .interactive-card:hover {
