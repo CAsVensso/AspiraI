@@ -579,8 +579,7 @@ h1 {
 
 #rules,
 #chats,
-#games,
-#contact {
+#games {
     background:
         radial-gradient(
             circle at center,
@@ -3528,4 +3527,26 @@ body {
   #contact .contact-content {
     padding-top: 200px !important;
   }
+}
+
+/* CONTACT — FIXED BACKGROUND */
+
+#contact {
+    background: transparent !important;
+    isolation: isolate;
+}
+
+#contact::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(
+            rgba(3, 7, 14, 0.48),
+            rgba(3, 7, 14, 0.65)
+        ),
+        url("images/-2147483648_-235531.jpg")
+        center center / cover no-repeat;
+    pointer-events: none;
 }
