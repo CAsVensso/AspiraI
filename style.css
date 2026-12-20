@@ -338,12 +338,33 @@ h1 {
     -webkit-tap-highlight-color: transparent;
 }
 
-.interactive-card:hover {
-    border-color: rgba(255, 255, 255, 0.25);
 
-    transform: translateY(-3px);
+/* Hover effect — desktop only */
+@media (hover: hover) and (pointer: fine) {
+    .interactive-card:hover {
+        border-color: rgba(255, 255, 255, 0.25);
+        transform: translateY(-3px);
+    }
 }
 
+/* No movement on touch devices */
+@media (hover: none), (pointer: coarse) {
+    .interactive-card:hover,
+    .interactive-card:active {
+        transform: none !important;
+    }
+}
+
+/* Remove Android tap highlight */
+#interactiveCard,
+#interactiveCard * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#interactiveCard:focus,
+#interactiveCard:focus-visible {
+    outline: none;
+}
 
 /* ============================= */
 /* CARD SIDES */
