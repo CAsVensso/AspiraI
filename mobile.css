@@ -106,13 +106,3 @@
         margin-top: 45px;
     }
 }
-/* ASPIRAL — MOBILE HOME BACKGROUND */
-
-@media (max-width: 600px) {
-    #home {
-        background-image: url("images/fon.png") !important;
-        background-position: center center !important;
-        background-size: cover !important;
-        background-repeat: no-repeat !important;
-    }
-}
