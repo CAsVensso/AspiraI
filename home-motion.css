@@ -145,6 +145,8 @@
 
 /* Свет прорисовывает горизонтальную линию */
 
+/* Свет буквально создаёт горизонтальную линию */
+
 #home .join-requirements::before {
     content: "";
     position: absolute;
@@ -152,6 +154,7 @@
     left: 0;
     width: 100%;
     height: 2px;
+
     background: linear-gradient(
         90deg,
         rgba(40,120,184,.35),
@@ -159,12 +162,69 @@
         #83caff 75%,
         #2878b8
     );
-    box-shadow:
-        0 0 5px rgba(40,140,220,.5),
-        0 0 12px rgba(40,120,184,.3);
+
     transform: scaleX(0);
     transform-origin: left center;
-    opacity: .9;
+    opacity: 1;
+    box-shadow: none;
+}
+
+/* Светящийся край растущей линии */
+
+#home .join-requirements::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 5px;
+    height: 6px;
+
+    background: #e4f6ff;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 5px #fff,
+        0 0 12px #65baff,
+        0 0 22px rgba(70,160,255,.9);
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Активация */
+
+#home .join-requirements.is-visible::before {
+    animation: joinLineDraw 1.6s cubic-bezier(.4,0,.2,1) both;
+}
+
+#home .join-requirements.is-visible::after {
+    animation: joinLightDraw 1.6s cubic-bezier(.4,0,.2,1) both;
+}
+
+@keyframes joinLineDraw {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes joinLightDraw {
+    0% {
+        left: 0;
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    95% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
 }
 
 /* Яркий импульс на конце линии */
