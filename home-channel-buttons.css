@@ -1,177 +1,167 @@
-
-/* =========================================
-   ASPIRAL — HOME MOTION SYSTEM
-   PHASE 01 — REFINED INTRO
-   ========================================= */
-
-/* BACKGROUND */
-
-#home {
-    background-image: none !important;
-}
-
-#home::before {
-    opacity: 0;
-    animation: homeBackgroundReveal 1.35s ease-out forwards;
-}
-
-@keyframes homeBackgroundReveal {
-    from {
-        opacity: 0;
-        filter: brightness(.7);
-    }
-    to {
-        opacity: 1;
-        filter: brightness(1);
-    }
-}
-
-/* MAIN TITLE */
-
-#home .home-content > h1 {
-    opacity: 0;
-    animation: homeTitleReveal 1.05s cubic-bezier(.22,.61,.36,1) .2s forwards;
-}
-
-@keyframes homeTitleReveal {
-    from {
-        opacity: 0;
-        letter-spacing: .13em;
-    }
-    to {
-        opacity: 1;
-        letter-spacing: normal;
-    }
-}
-
-/* OWNERS */
-
-#home .owners {
-    opacity: 0;
-    animation: homeOwnersReveal .7s ease-out .65s forwards;
-}
-
-@keyframes homeOwnersReveal {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-/* CHANNEL BUTTONS */
-
+/* ASPIRAL HOME — square racing-style Telegram buttons */
 #home .home-channel-actions {
-    opacity: 0;
-    animation: homeButtonsReveal .75s ease-out .95s forwards;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(370px, 100%);
+  margin: 28px auto 26px !important;
+  padding: 0;
+  box-sizing: border-box;
+}
+#home .home-channel-actions .home-channel-link,
+#home .home-channel-actions a[href*="t.me/"] {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100% !important;
+  min-height: 49px;
+  margin: 0 !important;
+  padding: 10px 8px !important;
+  border-radius: 0 !important;
+  font-family: 'Rajdhani', Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none !important;
+  color: #f5f8fc !important;
+  box-shadow: none !important;
+  transform: none;
+  transition: background-color .2s ease, border-color .2s ease !important;
+}
+#home .home-channel-actions .home-channel-primary {
+  background: #174a75 !important;
+  border: 1px solid #2878b8 !important;
+}
+#home .home-channel-actions .home-channel-outline {
+  background: rgba(3, 7, 15, .24) !important;
+  border: 1px solid rgba(219, 229, 240, .78) !important;
+}
+#home .home-channel-actions .home-channel-primary:hover { background: #205d90 !important; }
+#home .home-channel-actions .home-channel-outline:hover { background: rgba(40, 120, 184, .15) !important; }
+#home .home-channel-actions .home-channel-link:focus-visible { outline: 2px solid #78b5e7; outline-offset: 3px; }
+@media (max-width: 600px) {
+  #home .home-channel-actions {
+    width: min(370px, 100%);
+    gap: 10px;
+    margin: 25px auto 25px !important;
+  }
+  #home .home-channel-actions .home-channel-link {
+    min-height: 46px;
+    font-size: 12px !important;
+    letter-spacing: .6px !important;
+  }
+}
+/* Кнопки после имён владельцев */
+#home .home-channel-actions {
+    order: 4 !important;
 }
 
-@keyframes homeButtonsReveal {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-/* BUTTON INTERACTION */
-
-#home .home-channel-link {
-    position: relative;
-    overflow: hidden;
-    transition:
-        background-color .3s ease,
-        border-color .3s ease,
-        box-shadow .35s ease;
-}
-
-#home .home-channel-link:active {
-    box-shadow:
-        0 0 10px rgba(40,120,184,.65),
-        0 0 25px rgba(40,120,184,.4),
-        inset 0 0 14px rgba(80,170,235,.22) !important;
-}
-
-/* INTERACTIVE PHOTO */
-
+/* Фотография после кнопок */
 #home .interactive-card {
-    opacity: 0;
-    animation: homeCardReveal 1.15s cubic-bezier(.22,.61,.36,1) 1.3s forwards;
-    transition:
-        border-color .45s ease,
-        box-shadow .55s ease,
-        transform .45s ease;
+    order: 5 !important;
 }
+/* HOME — компактные кнопки и ровные отступы */
 
-@keyframes homeCardReveal {
-    from {
-        opacity: 0;
-        transform: scale(.985);
+@media (max-width: 600px) {
+
+    /* Две кнопки */
+    #home .home-channel-actions {
+        order: 4 !important;
+        display: flex !important;
+        gap: 10px !important;
+        width: 100% !important;
+        margin: 18px 0 20px !important;
+        padding: 0 !important;
     }
-    to {
-        opacity: 1;
-        transform: scale(1);
+
+    /* Размер каждой кнопки */
+    #home .home-channel-actions a {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        padding: 12px 5px !important;
+        font-size: 11px !important;
+        border-radius: 0 !important;
     }
-}
 
-/* BLUE LIGHT ON CARD */
-
-#home .interactive-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    pointer-events: none;
-    border: 1px solid rgba(75,165,235,.8);
-    box-shadow:
-        inset 0 0 18px rgba(40,120,184,.3),
-        0 0 22px rgba(40,120,184,.5);
-    opacity: 0;
-    transition: opacity .45s ease;
-}
-
-#home .interactive-card.show-text {
-    border-color: rgba(85,175,240,.9);
-    box-shadow:
-        0 0 12px rgba(40,120,184,.45),
-        0 0 32px rgba(40,120,184,.3),
-        0 20px 70px rgba(0,0,0,.55);
-}
-
-#home .interactive-card.show-text::after {
-    opacity: 1;
-}
-
-/* DESKTOP HOVER */
-
-@media (hover: hover) and (pointer: fine) {
-    #home .interactive-card:hover {
-        border-color: rgba(85,175,240,.7);
-        box-shadow:
-            0 0 18px rgba(40,120,184,.35),
-            0 20px 70px rgba(0,0,0,.55);
-    }
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-    #home::before,
-    #home .home-content > h1,
-    #home .owners,
-    #home .home-channel-actions,
+    /* Фотография сразу под кнопками */
     #home .interactive-card {
-        animation: none !important;
-        opacity: 1 !important;
-        filter: none !important;
-        transform: none !important;
+        order: 5 !important;
+        margin-top: 0 !important;
+    }
+}
+/* HOME — возвращаем красивые расстояния */
+
+@media (max-width: 600px) {
+
+    /* Больше воздуха между именами и кнопками */
+    #home .home-channel-actions {
+        margin-top: 36px !important;
+        margin-bottom: 0 !important;
     }
 
-    #home .interactive-card,
-    #home .interactive-card::after,
-    #home .home-channel-link {
-        transition: none !important;
+    /* Опускаем фотографию относительно кнопок */
+    #home .interactive-card {
+        margin-top: 34px !important;
     }
+}
+/* HOME — больше воздуха между элементами */
+@media (max-width: 600px) {
+    #home .owners {
+        margin-top: 32px !important;
+    }
+
+    #home .home-channel-actions {
+        margin-top: 52px !important;
+    }
+
+    #home .interactive-card {
+        margin-top: 48px !important;
+    }
+}
+/* ASPIRAL — единый металлический стиль заголовков */
+
+#home h1,
+#patent .patent-text h2,
+#rules .rules-header h2,
+#transfers .transfers-chats-title,
+#transfers .transfers-heading-row h3 {
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #e5eaf0 35%,
+        #b7c2ce 70%,
+        #f5f7fa 100%
+    ) !important;
+
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85));
+}
+/* HOME — wider ASPIRAL title, closer names, simple name font */
+@media (max-width: 600px) {
+  #home h1 {
+    font-size: clamp(44px, 12vw, 52px) !important;
+    letter-spacing: 1px !important;
+    margin-left: 0 !important;
+    white-space: nowrap;
+  }
+  #home .owners {
+    margin-top: 9px !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.5 !important;
+  }
+  #home .owners span {
+    font-family: Arial, sans-serif !important;
+    font-weight: 400 !important;
+  }
 }
