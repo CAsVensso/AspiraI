@@ -46,7 +46,26 @@ body {
 
     overflow: hidden;
 }
+/* ASPIRAL — STABLE HOME BACKGROUND */
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background-image: url("images/fon.png");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+body:has(#home.active)::before {
+    opacity: 1;
+}
 
 /* ============================= */
 /* NAVIGATION */
@@ -192,43 +211,6 @@ main {
 /* ============================= */
 /* HOME */
 /* ============================= */
-
-
-/* HOME — FIXED BACKGROUND */
-
-#home {
-    isolation: isolate;
-    background: transparent !important;
-}
-
-#home::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-
-    background-image: url("images/fon.png");
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-
-    pointer-events: none;
-}
-
-
-
-.home-content {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-
-    text-align: center;
-
-    margin-top: 35px;
-}
 
 
 /* small text above ASPIRAL */
@@ -2947,14 +2929,7 @@ h1 {
 .patent-line {
     background: var(--aspiral-blue);
 }
-/* ASPIRAL — NEW HOME BACKGROUND */
 
-#home {
-    background-image: url("images/fon.png") !important;
-    background-position: center center !important;
-    background-size: cover !important;
-    background-repeat: no-repeat !important;
-}
 /* ASPIRAL — REMOVE OLD CASTLE BACKGROUND */
 
 .page:not(#home):not(#patent):not(#rules):not(#transfers):not(#ergo) {
