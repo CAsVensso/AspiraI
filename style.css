@@ -3550,3 +3550,6 @@ body {
         center center / cover no-repeat;
     pointer-events: none;
 }
+#patent .patent-nerv-note {
+    margin-top: 20px;
+}
