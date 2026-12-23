@@ -135,7 +135,7 @@
 }
 
 /* =========================================
-   REQUIRED TO JOIN — SCROLL REVEAL
+   REQUIRED TO JOIN — BLUE LIGHT ACTIVATION
    ========================================= */
 
 #home .join-requirements {
@@ -143,7 +143,7 @@
     border-top: 1px solid transparent !important;
 }
 
-/* Top line base */
+/* Свет прорисовывает горизонтальную линию */
 
 #home .join-requirements::before {
     content: "";
@@ -151,43 +151,57 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 1px;
-    background: rgba(78,134,189,.28);
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        rgba(40,120,184,.35),
+        #2878b8 35%,
+        #83caff 75%,
+        #2878b8
+    );
+    box-shadow:
+        0 0 5px rgba(40,140,220,.5),
+        0 0 12px rgba(40,120,184,.3);
     transform: scaleX(0);
     transform-origin: left center;
+    opacity: .9;
 }
 
-/* Moving blue light */
+/* Яркий импульс на конце линии */
 
 #home .join-requirements::after {
     content: "";
     position: absolute;
-    top: -1px;
+    top: -2px;
     left: 0;
-    width: 30%;
-    height: 3px;
+    width: 12%;
+    height: 4px;
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(80,170,255,.9),
-        #b8e3ff,
-        rgba(80,170,255,.9),
+        rgba(100,190,255,.7),
+        #d8f1ff,
+        #ffffff,
+        rgba(100,190,255,.7),
         transparent
     );
-    filter: blur(1px);
+    box-shadow:
+        0 0 7px #65baff,
+        0 0 16px rgba(70,160,255,.8);
     opacity: 0;
     transform: translateX(-110%);
     pointer-events: none;
+    z-index: 2;
 }
 
-/* Heading */
+/* Заголовок */
 
 #home .join-requirements h2 {
     opacity: 0;
-    transform: translateX(12px);
+    transform: translateY(9px);
 }
 
-/* Vertical line */
+/* Вертикальная линия */
 
 #home .join-steps {
     position: relative;
@@ -203,139 +217,164 @@
     width: 2px;
     background: linear-gradient(
         to bottom,
-        #83c7ff,
-        #2878b8 45%,
-        rgba(40,120,184,.45)
+        #a4d9ff,
+        #398fce 45%,
+        rgba(40,120,184,.4)
     );
+    box-shadow: 0 0 8px rgba(60,150,230,.5);
     transform: scaleY(0);
     transform-origin: top center;
 }
 
-/* Number and text */
+/* Исходное состояние пунктов */
 
 #home .join-step {
     opacity: 0;
-    transform: translateX(12px);
+    transform: translateY(10px);
 }
 
-#home .join-number {
-    opacity: 0;
-}
-
+#home .join-number,
 #home .join-step p {
     opacity: 0;
 }
 
-/* Start sequence only after scroll observer */
+/* АКТИВАЦИЯ */
 
 #home .join-requirements.is-visible::before {
-    animation: joinLineDraw .9s cubic-bezier(.4,0,.2,1) both;
+    animation: joinLineDraw 1.35s cubic-bezier(.4,0,.2,1) both;
 }
 
 #home .join-requirements.is-visible::after {
-    animation: joinLightPass 1.15s ease-in-out .55s both;
+    animation: joinLightDraw 1.35s cubic-bezier(.4,0,.2,1) both;
 }
 
 #home .join-requirements.is-visible h2 {
-    animation: joinHeadingIn .7s ease-out .65s both;
+    animation: joinHeadingIn .75s ease-out 1.2s both;
 }
 
 #home .join-requirements.is-visible .join-steps::before {
-    animation: joinVerticalDraw .85s ease-in-out 1s both;
+    animation: joinVerticalDraw .9s ease-in-out 1.65s both;
 }
 
+/* Последовательное появление пунктов */
+
 #home .join-requirements.is-visible .join-step {
-    animation: joinStepIn .65s ease-out both;
+    animation: joinStepIn .7s cubic-bezier(.2,.7,.2,1) both;
 }
 
 #home .join-requirements.is-visible .join-step:nth-child(1) {
-    animation-delay: 1.35s;
+    animation-delay: 2s;
 }
+
 #home .join-requirements.is-visible .join-step:nth-child(2) {
-    animation-delay: 1.58s;
+    animation-delay: 2.3s;
 }
+
 #home .join-requirements.is-visible .join-step:nth-child(3) {
-    animation-delay: 1.81s;
+    animation-delay: 2.6s;
 }
 
 #home .join-requirements.is-visible .join-number {
-    animation: joinNumberIn .5s ease-out both;
+    animation: joinNumberIn .45s ease-out both;
 }
 
 #home .join-requirements.is-visible .join-step:nth-child(1) .join-number {
-    animation-delay: 1.48s;
+    animation-delay: 2.1s;
 }
+
 #home .join-requirements.is-visible .join-step:nth-child(2) .join-number {
-    animation-delay: 1.71s;
+    animation-delay: 2.4s;
 }
+
 #home .join-requirements.is-visible .join-step:nth-child(3) .join-number {
-    animation-delay: 1.94s;
+    animation-delay: 2.7s;
 }
 
 #home .join-requirements.is-visible .join-step p {
-    animation: joinTextIn .65s ease-out both;
+    animation: joinTextIn .6s ease-out both;
 }
 
 #home .join-requirements.is-visible .join-step:nth-child(1) p {
-    animation-delay: 1.58s;
+    animation-delay: 2.2s;
 }
+
 #home .join-requirements.is-visible .join-step:nth-child(2) p {
-    animation-delay: 1.81s;
+    animation-delay: 2.5s;
 }
+
 #home .join-requirements.is-visible .join-step:nth-child(3) p {
-    animation-delay: 2.04s;
+    animation-delay: 2.8s;
 }
 
 /* KEYFRAMES */
 
 @keyframes joinLineDraw {
-    to { transform: scaleX(1); }
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
 }
 
-@keyframes joinLightPass {
+@keyframes joinLightDraw {
     0% {
         opacity: 0;
         transform: translateX(-110%);
     }
-    15% { opacity: 1; }
-    75% { opacity: .9; }
+    8% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
     100% {
         opacity: 0;
-        transform: translateX(440%);
+        transform: translateX(850%);
     }
 }
 
 @keyframes joinHeadingIn {
     from {
         opacity: 0;
-        transform: translateX(12px);
+        transform: translateY(9px);
     }
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0);
     }
 }
 
 @keyframes joinVerticalDraw {
-    to { transform: scaleY(1); }
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
 }
 
 @keyframes joinStepIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0);
     }
 }
 
 @keyframes joinNumberIn {
     from { opacity: 0; }
-    to   { opacity: 1; }
+    to { opacity: 1; }
 }
 
 @keyframes joinTextIn {
     from { opacity: 0; }
-    to   { opacity: 1; }
+    to { opacity: 1; }
 }
+
 
 /* ACCESSIBILITY */
 
