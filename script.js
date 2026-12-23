@@ -155,3 +155,29 @@ if (interactiveCard) {
     });
 
 }
+
+/* =========================================
+   HOME — SCROLL REVEAL
+   REQUIRED TO JOIN
+   ========================================= */
+
+const joinBlock = document.querySelector("#home .join-requirements");
+
+if (joinBlock) {
+    if ("IntersectionObserver" in window) {
+        const joinObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    joinBlock.classList.add("is-visible");
+                    joinObserver.unobserve(joinBlock);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        joinObserver.observe(joinBlock);
+    } else {
+        joinBlock.classList.add("is-visible");
+    }
+}
