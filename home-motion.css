@@ -1,0 +1,193 @@
+
+/* =========================================
+   ASPIRAL — HOME MOTION SYSTEM
+   PHASE 01: INTRO / TITLE / CARD
+   ========================================= */
+
+/* BACKGROUND */
+
+#home {
+    background-image: none !important;
+}
+
+#home::before {
+    opacity: 0;
+    animation: homeBackgroundReveal 2.2s ease-out forwards;
+}
+
+@keyframes homeBackgroundReveal {
+    from {
+        opacity: 0;
+        filter: brightness(0.45);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+/* MAIN TITLE */
+
+#home .home-content > h1 {
+    opacity: 0;
+    animation: homeTitleReveal 1.5s cubic-bezier(.2,.7,.2,1) .45s forwards;
+}
+
+@keyframes homeTitleReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(9px);
+    }
+    65% {
+        opacity: .8;
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* OWNERS */
+
+#home .owners {
+    opacity: 0;
+    animation: homeOwnersReveal 1.1s ease-out 1.15s forwards;
+}
+
+@keyframes homeOwnersReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* CHANNEL BUTTONS */
+
+#home .home-channel-actions {
+    opacity: 0;
+    animation: homeButtonsReveal 1.1s ease-out 1.65s forwards;
+}
+
+@keyframes homeButtonsReveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* BUTTON LIGHT */
+
+#home .home-channel-link {
+    position: relative;
+    overflow: hidden;
+    transition:
+        background-color .35s ease,
+        border-color .35s ease,
+        box-shadow .4s ease;
+}
+
+#home .home-channel-link:active {
+    box-shadow:
+        0 0 10px rgba(40,120,184,.65),
+        0 0 28px rgba(40,120,184,.4),
+        inset 0 0 14px rgba(80,170,235,.22) !important;
+}
+
+/* INTERACTIVE PHOTO */
+
+#home .interactive-card {
+    opacity: 0;
+    animation: homeCardReveal 1.4s cubic-bezier(.2,.7,.2,1) 2.05s forwards;
+    transition:
+        border-color .5s ease,
+        box-shadow .6s ease,
+        transform .5s ease;
+}
+
+@keyframes homeCardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(.985);
+        filter: blur(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* BLUE LIGHT ON CARD INTERACTION */
+
+#home .interactive-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    border: 1px solid rgba(75,165,235,.8);
+    box-shadow:
+        inset 0 0 18px rgba(40,120,184,.3),
+        0 0 22px rgba(40,120,184,.5);
+    opacity: 0;
+    transition: opacity .55s ease;
+}
+
+#home .interactive-card.show-text {
+    border-color: rgba(85,175,240,.9);
+    box-shadow:
+        0 0 12px rgba(40,120,184,.45),
+        0 0 38px rgba(40,120,184,.3),
+        0 20px 70px rgba(0,0,0,.55);
+}
+
+#home .interactive-card.show-text::after {
+    opacity: 1;
+}
+
+/* PHOTO HOVER — DESKTOP */
+
+@media (hover: hover) and (pointer: fine) {
+    #home .interactive-card:hover {
+        border-color: rgba(85,175,240,.7);
+        box-shadow:
+            0 0 18px rgba(40,120,184,.35),
+            0 20px 70px rgba(0,0,0,.55);
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #home::before,
+    #home .home-content > h1,
+    #home .owners,
+    #home .home-channel-actions,
+    #home .interactive-card {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+    }
+
+    #home .interactive-card,
+    #home .interactive-card::after,
+    #home .home-channel-link {
+        transition: none !important;
+    }
+}
