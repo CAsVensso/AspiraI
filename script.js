@@ -161,23 +161,27 @@ if (interactiveCard) {
    REQUIRED TO JOIN
    ========================================= */
 
-const joinBlock = document.querySelector("#home .join-requirements");
+document.addEventListener("DOMContentLoaded", () => {
+    const joinBlock = document.querySelector("#home .join-requirements");
 
-if (joinBlock) {
+    if (!joinBlock) return;
+
+    const revealJoin = () => {
+        joinBlock.classList.add("is-visible");
+    };
+
     if ("IntersectionObserver" in window) {
-        const joinObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    joinBlock.classList.add("is-visible");
-                    joinObserver.unobserve(joinBlock);
-                }
-            });
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                revealJoin();
+                observer.disconnect();
+            }
         }, {
-            threshold: 0.15
+            threshold: 0.1
         });
 
-        joinObserver.observe(joinBlock);
+        observer.observe(joinBlock);
     } else {
-        joinBlock.classList.add("is-visible");
+        revealJoin();
     }
-}
+});
